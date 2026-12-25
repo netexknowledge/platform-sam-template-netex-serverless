@@ -9,10 +9,14 @@ on:
       - release/*
   workflow_dispatch:
 
-permissions: write-all
+# Igual o más permisivo que el permissions: declarado en release-reusable.yml.
+permissions:
+  contents: write
+  issues: write
+  pull-requests: write
+  actions: write
 
 jobs:
   release:
     uses: netexknowledge/.github/.github/workflows/release-reusable.yml@release-reusable#v2
-    # nosemgrep: yaml.github-actions.security.secrets-inherit.secrets-inherit -- necesario: release-reusable resuelve en runtime el token de la GitHub App del equipo por nombre dinamico (secrets[env.APP_ID_NAME]), que no se puede declarar como secreto individual
     secrets: inherit
